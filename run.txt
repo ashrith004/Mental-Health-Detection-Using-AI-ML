@@ -1,0 +1,117 @@
+🧠 COMPLETE SETUP GUIDE (Step-by-Step)
+🪜 STEP 1 — Create a project folder
+
+In your Desktop, make a new folder:
+
+C:\Users\patel\OneDrive\Desktop\MENTAL HEALTH
+
+
+Then open Command Prompt and go there:
+
+cd "C:\Users\patel\OneDrive\Desktop\MENTAL HEALTH"
+
+🧩 STEP 2 — Create and activate a virtual environment
+
+python -m venv venv
+venv\Scripts\activate
+
+
+You’ll see (venv) appear in your terminal — perfect ✅
+
+📦 STEP 3 — Install all dependencies
+
+Run these one by one:
+
+pip install streamlit scikit-learn joblib librosa sounddevice scipy opencv-python fer matplotlib seaborn moviepy torch torchaudio torchvision
+
+
+This installs:
+
+Streamlit (web app)
+
+ML libs (scikit-learn, joblib)
+
+Audio (librosa, sounddevice)
+
+Vision (opencv, fer)
+
+PyTorch (for FER & audio models)
+
+Matplotlib & seaborn (for visualization)
+
+🎤 STEP 4 — Prepare your data folder
+
+Create the structure (use File Explorer):
+
+MENTAL HEALTH/
+│
+├── data/
+│   ├── processed/
+│   ├── ravdess/
+│   │   ├── Audio_Speech_Actors_01-24/
+│   ├── raw_dataset.csv
+│
+├── models/
+├── pretrained_models/
+├── venv/
+
+
+✅ Put your RAVDESS dataset inside:
+
+data\ravdess\Audio_Speech_Actors_01-24\
+
+
+✅ Ensure your text dataset file is:
+
+data\raw_dataset.csv
+
+🧠 STEP 5 — Train the text model
+
+Run:
+
+python data_preprocessing.py --input data/raw_dataset.csv --out_dir data/processed
+python train_model.py
+
+
+That will produce:
+
+models/best_classical_model.joblib
+data/processed/tfidf_vectorizer.pkl
+
+🎵 STEP 6 — Train the voice emotion model
+
+Run:
+
+python train_voice_model_ravdess.py
+
+
+You should see:
+
+✅ Loaded 1440 samples across 8 emotions.
+🎯 Model saved to models/voice_emotion_model_ravdess.pkl
+
+📸 STEP 7 — Create the main app
+
+Create a file:
+
+app_streamlit.py
+
+
+Paste this code:
+
+🚀 STEP 8 — Run the app
+streamlit run app_streamlit.py
+
+
+It will open automatically in your browser (localhost:8501).
+
+✅ STEP 9 — Test it!
+
+📝 Text Tab:
+Enter something like “I feel stressed and tired.” → it predicts Distressed 😞
+
+🎤 Voice Tab:
+Record your voice → it predicts emotion like Happy 😄 or Calm 🙂
+
+😊 Face Tab:
+Upload a selfie → it detects your emotion visually.
